@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tcp-raw | Independent Protocol & Cryptography Security Research</title>
+  <meta name="description" content="Independent protocol, cryptography, and smart-contract security researcher. Publicly credited fixes across Bitcoin, Lightning, Rust cryptography, VMs, and Web3 infrastructure. Available for pre-launch security reviews.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="tcp-raw home">
+        <span class="brand-handle">tcp-raw</span>
+        <span class="brand-role">Security Research</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#record">Public Record</a>
+        <a href="#engagements">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/tcp-raw" rel="noopener noreferrer">GitHub</a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch color theme">
+          Dark
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1>Line-level security research for protocols, wallets, and cryptographic runtimes.</h1>
+          <p class="lead">
+            Independent vulnerability researcher focused on consensus engines, Bitcoin and Lightning clients, virtual machines, compilers, and on-chain smart contracts in Rust, Solidity, C/C++, Go, and TypeScript.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request a Private Review</a>
+            <a class="btn btn-secondary" href="#record">Inspect Public Advisories</a>
+          </div>
+        </div>
+        <aside class="hero-facts" aria-label="Verified public highlights">
+          <dl class="fact-list">
+            <div class="fact-item">
+              <dt>Published GHSAs</dt>
+              <dd>7 public advisories</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Merged / Public Fixes</dt>
+              <dd>17 credited PRs &amp; releases</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Primary Stacks</dt>
+              <dd>Rust, Solidity, C/C++, Go, TS</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Settlement</dt>
+              <dd>USDC / BTC direct on-chain</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section id="record" class="section record-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Public Disclosure Record</h2>
+            <p class="section-sub">
+              Every row below links directly to an already-published GitHub Security Advisory, merged upstream pull request, or public release crediting <code>@tcp-raw</code>. Embargoed and in-progress disclosures are omitted until maintainers ship fixes.
+            </p>
+          </div>
+          <p class="record-count" id="record-count" aria-live="polite">Showing 20 public entries</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter public record by domain">
+          <button type="button" role="tab" aria-selected="true" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="advisories">Published Advisories</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="bitcoin">Bitcoin &amp; Lightning</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="vms">VMs &amp; Compilers</button>
+          <button type="button" role="tab" aria-selected="false" class="filter-btn" data-filter="crypto">Cryptography &amp; Web3</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">Project</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Status</th>
+                <th scope="col">Finding Summary</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body">
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">RustCrypto / hashes</td>
+                <td class="col-ref"><a href="https://github.com/RustCrypto/hashes/security/advisories/GHSA-v9q5-jv7p-vq78" rel="noopener noreferrer">GHSA-v9q5-jv7p-vq78</a></td>
+                <td><span class="tag tag-high">Published (High)</span></td>
+                <td>Silent truncation of final 4 digest bytes in <code>bash-hash</code> for non-multiple-of-8 output sizes.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">RustCrypto / hashes</td>
+                <td class="col-ref"><a href="https://github.com/RustCrypto/hashes/security/advisories/GHSA-3wc7-wpgp-g7qq" rel="noopener noreferrer">GHSA-3wc7-wpgp-g7qq</a></td>
+                <td><span class="tag tag-med">Published (Med)</span></td>
+                <td>Uninitialized register read in <code>sha2</code> v0.11.2 RV32 <code>riscv-zknh</code> corrupting SHA-384/SHA-512 output.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">Sourcify (Argot)</td>
+                <td class="col-ref"><a href="https://github.com/argotorg/sourcify/security/advisories/GHSA-gv3m-gvch-xwmf" rel="noopener noreferrer">GHSA-gv3m-gvch-xwmf</a></td>
+                <td><span class="tag tag-high">Published (High)</span></td>
+                <td>BearerAuth and OpenAPI validation bypass on <code>/private/*</code> and <code>/v2/*</code> via Express 5 pathname mismatch.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">Sourcify (Argot)</td>
+                <td class="col-ref"><a href="https://github.com/argotorg/sourcify/security/advisories/GHSA-23rm-7482-rmvc" rel="noopener noreferrer">GHSA-23rm-7482-rmvc</a></td>
+                <td><span class="tag tag-med">Published (Med)</span></td>
+                <td>IPFS gateway path traversal, redirect SSRF leaking headers, and unbounded worker hold.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">Sourcify (Argot)</td>
+                <td class="col-ref"><a href="https://github.com/argotorg/sourcify/security/advisories/GHSA-6m5c-qfxq-vc66" rel="noopener noreferrer">GHSA-6m5c-qfxq-vc66</a></td>
+                <td><span class="tag tag-med">Published (Med)</span></td>
+                <td><code>exact_match</code> contract verification bypass via unvalidated <code>library_deploy_address</code> immutables.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">Sourcify (Argot)</td>
+                <td class="col-ref"><a href="https://github.com/argotorg/sourcify/security/advisories/GHSA-2v6g-x95c-6wxg" rel="noopener noreferrer">GHSA-2v6g-x95c-6wxg</a></td>
+                <td><span class="tag tag-med">Published (Med)</span></td>
+                <td><code>exact_match</code> verification bypass via missing repeated-<code>astId</code> immutable consistency checks.</td>
+              </tr>
+              <tr data-cat="advisories crypto">
+                <td class="col-proj">Agent402</td>
+                <td class="col-ref"><a href="https://github.com/MikeyPetrillo/Agent402/security/advisories/GHSA-wwfx-g26j-4v2h" rel="noopener noreferrer">GHSA-wwfx-g26j-4v2h</a></td>
+                <td><span class="tag tag-med">Published (Med)</span></td>
+                <td>Parallel MCP tool calls bypassing configured spend caps in <code>agent402-mcp</code> (fixed in v0.19.0).</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">ACINQ / Eclair</td>
+                <td class="col-ref"><a href="https://github.com/ACINQ/eclair/pull/3448" rel="noopener noreferrer">PR #3448</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Fixed Lightning attribution decryption on payment routes exceeding 20 hops.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">NBitcoin (Metaco)</td>
+                <td class="col-ref"><a href="https://github.com/MetacoSA/NBitcoin/pull/1390" rel="noopener noreferrer">PR #1390</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Hardened PSBT amount, UTXO, and sighash validation across signing paths.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">BTCPayServer Lightning</td>
+                <td class="col-ref"><a href="https://github.com/btcpayserver/BTCPayServer.Lightning/pull/229" rel="noopener noreferrer">PR #229</a> / <a href="https://github.com/btcpayserver/BTCPayServer.Lightning/pull/230" rel="noopener noreferrer">#230</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Prevented Eclair/Phoenixd POST payment replays on transport failure and hardened LNDhub settlement verification.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">Cashu CDK</td>
+                <td class="col-ref"><a href="https://github.com/cashubtc/cdk/pull/3082" rel="noopener noreferrer">PR #3082</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Enforced wallet keyset-ID binding when loading mint metadata caches.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">Bitcoin Safe</td>
+                <td class="col-ref"><a href="https://github.com/andreasgriffin/bitcoin-safe/pull/984" rel="noopener noreferrer">PR #984</a></td>
+                <td><span class="tag tag-merged">Merged (v2.4.1)</span></td>
+                <td>Added strict PSBT input validation checks before wallet signing.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">Bull Bitcoin Mobile</td>
+                <td class="col-ref"><a href="https://github.com/SatoshiPortal/bullbitcoin-mobile/pull/3586" rel="noopener noreferrer">PR #3586</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Verified executed swap amounts against user-approved bounds before settlement.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">Stratum V2 (sv2-apps)</td>
+                <td class="col-ref"><a href="https://github.com/stratum-mining/sv2-apps/pull/1029" rel="noopener noreferrer">PR #1029</a></td>
+                <td><span class="tag tag-merged">Merged</span></td>
+                <td>Prevented untrusted client declarations from shutting down the Job Declarator.</td>
+              </tr>
+              <tr data-cat="bitcoin">
+                <td class="col-proj">Fedimint</td>
+                <td class="col-ref"><a href="https://github.com/fedimint/fedimint/pull/9614" rel="noopener noreferrer">PR #9614</a></td>
+                <td><span class="tag tag-open">Fix PR Open</span></td>
+                <td>Reject identity ciphertext points in LNv2 threshold public-key encryption contracts prior to funding.</td>
+              </tr>
+              <tr data-cat="vms">
+                <td class="col-proj">Wasmi (Wasmtime/Parity)</td>
+                <td class="col-ref"><a href="https://github.com/wasmi-labs/wasmi/pull/2137" rel="noopener noreferrer">PR #2137</a> / <a href="https://github.com/wasmi-labs/wasmi/pull/2138" rel="noopener noreferrer">#2138</a></td>
+                <td><span class="tag tag-merged">Merged (v2.0.5)</span></td>
+                <td>Rejected <code>v128</code> host values when SIMD is disabled and fixed <code>Debug</code> data race in <code>FuncEntry</code>.</td>
+              </tr>
+              <tr data-cat="vms">
+                <td class="col-proj">Algorand Puya (Python)</td>
+                <td class="col-ref"><a href="https://github.com/algorandfoundation/puya/pull/760" rel="noopener noreferrer">PR #760</a> / <a href="https://github.com/algorandfoundation/puya/pull/761" rel="noopener noreferrer">#761</a></td>
+                <td><span class="tag tag-merged">Merged &amp; Open</span></td>
+                <td>Fixed bytes/tuple slice bounds checking and peephole swap-store miscompilation.</td>
+              </tr>
+              <tr data-cat="vms">
+                <td class="col-proj">Algorand Puya-TS</td>
+                <td class="col-ref"><a href="https://github.com/algorandfoundation/puya-ts/pull/414" rel="noopener noreferrer">PR #414</a> / <a href="https://github.com/algorandfoundation/puya-ts/pull/412" rel="noopener noreferrer">#412</a></td>
+                <td><span class="tag tag-merged">Merged &amp; Open</span></td>
+                <td>Replaced faulty switch lowering and short-circuit boolean evaluation context in AVM compiler.</td>
+              </tr>
+              <tr data-cat="crypto">
+                <td class="col-proj">Neptune Cash (twenty-first)</td>
+                <td class="col-ref"><a href="https://github.com/Neptune-Crypto/twenty-first/pull/286" rel="noopener noreferrer">PR #286</a></td>
+                <td><span class="tag tag-open">Fix PR Open</span></td>
+                <td>Hardened post-quantum Tip5, MMR, and Merkle batch-update verification bounds.</td>
+              </tr>
+              <tr data-cat="crypto">
+                <td class="col-proj">Rings Network</td>
+                <td class="col-ref"><a href="https://github.com/RingsNetwork/rings/releases/tag/v1.0.0-pre.14" rel="noopener noreferrer">v1.0.0-pre.14</a></td>
+                <td><span class="tag tag-merged">Released</span></td>
+                <td>Shipped P2P security fixes crediting <code>@tcp-raw</code> in release notes and <code>SECURITY.md</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="engagements" class="section engagements-section">
+      <div class="container">
+        <h2>Private Security Reviews</h2>
+        <p class="section-sub">
+          Available for focused pre-launch audits, upgrade diff reviews, and adversarial invariant testing with direct settlement in USDC or BTC.
+        </p>
+
+        <div class="engagement-grid">
+          <article class="scope-block scope-primary">
+            <h3>What gets reviewed</h3>
+            <ul>
+              <li>Smart contracts (Solidity / EVM, Rust / Solana, Move / Sui, Clarity): accounting invariants, rounding edges, cross-chain replay, oracle math, and upgrade storage safety.</li>
+              <li>Core protocol nodes &amp; rollups (Rust, Go, C++): consensus equivalence, P2P DoS and memory bounds, state transitions, and prover/verifier soundness.</li>
+              <li>Wallets &amp; cryptographic libraries: PSBT and transaction signing flows, BIP-32/EIP-712 WYSIWYS guarantees, key lifecycle, and parser memory safety.</li>
+            </ul>
+          </article>
+
+          <article class="scope-block">
+            <h3>Deliverables</h3>
+            <ul>
+              <li>Line-verified technical report separating confirmed vulnerabilities from hardening notes.</li>
+              <li>Standalone runnable proof-of-concept tests (Foundry, Cargo, Go test, or Python) reproducing each high-severity defect.</li>
+              <li>Direct review of your fix pull requests before mainnet release, with strict confidentiality until you publish.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="process-strip">
+          <div>
+            <h3>How an engagement runs</h3>
+            <p>Send your commit hash, scope, and launch date by email (PGP-encrypted if pre-release). You receive a flat quote and timeline within 24 hours, a reproducible findings report at completion, and a complimentary fix-PR re-check before deployment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div>
+          <h2>Direct Contact &amp; PGP</h2>
+          <p class="section-sub">
+            For private security reviews, upgrade diff checks, or coordinated vulnerability disclosure, reach out directly by email.
+          </p>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a class="contact-value mono" href="mailto:governorfoxingtons@gmail.com">governorfoxingtons@gmail.com</a>
+              <button type="button" class="copy-btn" data-copy="governorfoxingtons@gmail.com">Copy</button>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">GitHub</span>
+              <a class="contact-value mono" href="https://github.com/tcp-raw" rel="noopener noreferrer">github.com/tcp-raw</a>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">PGP Fingerprint</span>
+              <span class="contact-value mono fp">2499 F106 95A7 16D6 767C A342 BD4E CAF8 4933 94D7</span>
+              <button type="button" class="copy-btn" data-copy="2499F10695A716D6767CA342BD4ECAF8493394D7">Copy</button>
+            </div>
+          </div>
+          <div class="pgp-actions">
+            <a class="btn btn-secondary" href="pgp.asc" download="tcp-raw-pgp.asc">Download Public PGP Key (pgp.asc)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>tcp-raw. Independent security research. Every public entry links directly to upstream evidence.</p>
+      <p><a href="https://github.com/tcp-raw" rel="noopener noreferrer">GitHub</a> / <a href="pgp.asc">PGP Key</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
